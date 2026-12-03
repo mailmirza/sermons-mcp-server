@@ -1,7 +1,7 @@
 # Sermons MCP Server
 
 Lets an AI assistant browse, search and read **Friday khutbas** from the UAE General Authority of Islamic
-Affairs and Endowments (Awqaf), 2015 to 2026, through the open JSON API of
+Affairs and Endowments (Awqaf), 2015 - to date, through the open JSON API of
 [Sermons by Islamic Network](https://sermons.islamic.network). It is a
 [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server built with
 [FastMCP](https://gofastmcp.com).
