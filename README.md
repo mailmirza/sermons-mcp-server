@@ -1,7 +1,7 @@
 # Sermons MCP Server
 
 Lets an AI assistant browse, search and read **Friday khutbas** from the UAE General Authority of Islamic
-Affairs and Endowments (Awqaf), 2015 - to date, through the open JSON API of
+Affairs and Endowments (Awqaf), 2015 to 2026, through the open JSON API of
 [Sermons by Islamic Network](https://sermons.islamic.network). It is a
 [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server built with
 [FastMCP](https://gofastmcp.com).
@@ -38,6 +38,32 @@ missing, the tool says which languages are.
 3. The text goes back to your AI assistant.
 
 Nothing is stored: no sermon text, PDFs or audio are kept in this repository or on the server.
+
+What happens when you ask for a summary of the latest khutba (solid arrows are requests, dashed arrows are responses):
+
+```mermaid
+sequenceDiagram
+    participant A as AI assistant
+    participant S as Sermons MCP server
+    participant API as Sermons API (JSON)
+    participant CDN as CDN (PDF files)
+
+    A->>A: Gets summary request
+    A->>S: get_latest_khutba(language="en")
+    S->>S: Start at the current month
+    loop Until a khutba is found
+        S->>API: GET month index (friday.json)
+        API-->>S: Khutba list, or 404
+    end
+    S->>S: Pick the newest khutba and find its PDF
+    S->>CDN: GET the PDF
+    CDN-->>S: PDF bytes
+    S->>S: Extract text with pypdf
+    S-->>A: title, date, full text
+    A->>A: Summarize the text
+```
+
+The server never summarizes. It returns the text, and the AI assistant writes the summary. If the newest khutba has no PDF in the requested language, the tool returns an error that lists the languages that do have one.
 
 ## Quick start
 
